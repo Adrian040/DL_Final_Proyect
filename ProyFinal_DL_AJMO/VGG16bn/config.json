@@ -1,0 +1,5 @@
+{
+  "dataset": "cifar10",
+  "block_type": "vgg",
+  "wa_layers": []
+}

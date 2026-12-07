@@ -1,0 +1,62 @@
+{
+  "paper": "Wavelet-Attention CNN for Image Classification, arXiv:2201.09271v1",
+  "paper_url": "https://arxiv.org/abs/2201.09271v1",
+  "upstream_repository": "https://github.com/TRillionZxY/WaveletAttention",
+  "upstream_commit": "9202346e8fc9062d432883cf7d6a8ff61a6c9fb3",
+  "defaults": {
+    "epochs": 160,
+    "batch_size": 256,
+    "eval_batch_size": 100,
+    "learning_rate": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "lr_schedule": "repo",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "workers": 0,
+    "download": true,
+    "deterministic": false,
+    "data_dir": "Datasets/CIFAR",
+    "output_dir": "Output_assets_models"
+  },
+  "optimizer": "SGD, dampening=0, nesterov=false; cross entropy sin label smoothing",
+  "normalization_both_datasets": {
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2023,
+      0.1994,
+      0.201
+    ]
+  },
+  "lr_schedule": {
+    "repo": "Indice e desde 0: lr=0.1 si e<=80; 0.01 si 80<e<=120; 0.001 si e>120.",
+    "paper": "80 epocas completas a 0.1, 40 a 0.01 y 40 a 0.001: cambios al comenzar las epocas 81 y 121."
+  },
+  "comparison": {
+    "metric": "Top-1 accuracy (%) sobre las 10 000 imagenes oficiales de test",
+    "primary": "Media de la mejor test accuracy de cada semilla, siguiendo best_acc del repositorio",
+    "secondary": "Media de test accuracy de la ultima epoca; tambien se conservan las dos desviaciones muestrales (ddof=1)"
+  },
+  "notes": [
+    "Batch 256 y 160 epocas, con tres repeticiones. Semillas explicitas de esta reproduccion: 1, 2 y 3.",
+    "No hay validacion independiente: se evalua test en cada epoca. Se reportan tanto el mejor resultado como el de la ultima epoca.",
+    "Calendario repo por defecto: cambios al comenzar las epocas 82 y 122 (indices desde cero >80 y >120).",
+    "Workers=0 facilita Windows. Sin AMP, warmup, early stopping, mixup ni pretrained; TF32 desactivado.",
+    "VGG16bn conserva 13 convoluciones con bias y clasificador 512->4096->4096->clases, BN, ReLU y dropout 0.5.",
+    "WA sustituye los cinco MaxPool2d. Haar se usa en ambos datasets siguiendo wad_module, train.sh y figura 4; la figura 5 indica bior2.2. La wavelet exacta de tabla 4 es ambigua.",
+    "Ambos interruptores false reproducen WA normal. Ambos true sustituyen las dos sumas por productos elemento a elemento. WA_Star es una modificacion experimental propia.",
+    "Los checkpoints guardan configuracion, optimizador y RNG. Se conserva last cada epoca y best desde el primer maximo, sin mover el modelo vivo de dispositivo."
+  ],
+  "source_sha256": {
+    "models/cifar/vgg.py": "0ecac070cca26d9b9204e4bc1ed5e671c1bb56dbb3a663f3f41ed9b29d53d0c2",
+    "models/attentions/wad_module.py": "6c508c3ef458642ddbe46e3c002b796f854e0d977009f4d08358bc33ea438541",
+    "cifar_main.py": "5ab74887f1a8cb99ea31a71884c21a18be755d119425920543ff5f823413e4fa"
+  }
+}

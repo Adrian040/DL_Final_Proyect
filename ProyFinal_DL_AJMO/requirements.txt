@@ -1,0 +1,5 @@
+# Entorno de referencia: Python 3.11.7. No se requiere torchaudio.
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+PyWavelets==1.8.0

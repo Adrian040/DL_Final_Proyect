@@ -1,0 +1,14 @@
+{
+  "dataset": "cifar10",
+  "block_type": "vgg",
+  "wa_layers": [
+    "pool1",
+    "pool2",
+    "pool3",
+    "pool4",
+    "pool5"
+  ],
+  "wavelet": "haar",
+  "replace_lh_hl_sum_to_star": false,
+  "replace_final_sum_to_star": false
+}
